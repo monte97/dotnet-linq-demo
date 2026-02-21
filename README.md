@@ -11,7 +11,7 @@ src/
 ├── LinqDeepDive.Domain/         # Modelli + seed data (Bogus)
 ├── LinqDeepDive.Demo/           # Console app — errori before/after
 ├── LinqDeepDive.Benchmarks/     # BenchmarkDotNet
-└── LinqDeepDive.Tracing/        # OpenTelemetry + Jaeger
+└── LinqDeepDive.Tracing/        # OpenTelemetry + Grafana LGTM
 ```
 
 ## Prerequisiti
@@ -39,17 +39,17 @@ dotnet run -c Release --project src/LinqDeepDive.Benchmarks -- --filter *
 dotnet run -c Release --project src/LinqDeepDive.Benchmarks -- --filter *ListVsHashSet*
 ```
 
-### Tracing con Jaeger
+### Tracing con Grafana LGTM
 
 ```bash
-# Avvia Jaeger
+# Avvia lo stack LGTM (Grafana + Tempo + Loki + Mimir)
 docker compose up -d
 
 # Esegui le demo traced
 dotnet run --project src/LinqDeepDive.Tracing
 
-# Apri Jaeger UI
-# http://localhost:16686
+# Apri Grafana UI → Explore → Tempo
+# http://localhost:3000
 ```
 
 ## Errori analizzati
@@ -67,7 +67,7 @@ dotnet run --project src/LinqDeepDive.Tracing
 1. **Articolo 1** — I 4 errori LINQ che tutti commettono
 2. **Articolo 2** — Benchmark: quanto costano davvero?
 3. **Articolo 3** — Deferred execution e l'execution model
-4. **Articolo 4** — Osservare LINQ con OpenTelemetry + Jaeger
+4. **Articolo 4** — Osservare LINQ con OpenTelemetry e Grafana Tempo
 
 ## Licenza
 

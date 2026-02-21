@@ -8,7 +8,7 @@ namespace LinqDeepDive.Tracing.Demos;
 /// <summary>
 /// Visualizza come OrderBy è un operatore bloccante che deve consumare
 /// tutto l'input prima di produrre output, a differenza di Where/Select.
-/// Su Jaeger: lo span di OrderBy dura molto più di Take.
+/// Su Grafana Tempo: lo span di OrderBy dura molto più di Take.
 /// </summary>
 public static class OrderByBlockingDemo
 {

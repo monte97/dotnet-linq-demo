@@ -8,7 +8,7 @@ namespace LinqDeepDive.Tracing.Demos;
 /// <summary>
 /// Mostra il problema della multiple enumeration:
 /// la stessa query IEnumerable viene valutata più volte.
-/// Su Jaeger si vedono span duplicati per la stessa pipeline.
+/// Su Grafana Tempo si vedono span duplicati per la stessa pipeline.
 /// </summary>
 public static class MultipleEnumerationDemo
 {

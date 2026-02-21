@@ -7,7 +7,7 @@ namespace LinqDeepDive.Tracing.Demos;
 
 /// <summary>
 /// Mostra come una pipeline LINQ streaming viene valutata lazily.
-/// Su Jaeger si vede che ogni stage processa un elemento alla volta.
+/// Su Grafana Tempo si vede che ogni stage processa un elemento alla volta.
 /// </summary>
 public static class StreamingDemo
 {

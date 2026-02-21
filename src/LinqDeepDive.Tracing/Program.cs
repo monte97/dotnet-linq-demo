@@ -6,7 +6,7 @@ using OpenTelemetry;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 
-// Setup OpenTelemetry con OTLP exporter verso Jaeger
+// Setup OpenTelemetry con OTLP exporter verso Grafana LGTM stack (Tempo)
 using var tracerProvider = Sdk.CreateTracerProviderBuilder()
     .SetResourceBuilder(ResourceBuilder.CreateDefault()
         .AddService("LinqDeepDive.Tracing"))
@@ -18,8 +18,8 @@ using var tracerProvider = Sdk.CreateTracerProviderBuilder()
     .Build();
 
 Console.WriteLine("LINQ Deep Dive — Tracing Demo");
-Console.WriteLine("Assicurati che Jaeger sia avviato: docker compose up -d");
-Console.WriteLine($"Jaeger UI: http://localhost:16686\n");
+Console.WriteLine("Assicurati che lo stack LGTM sia avviato: docker compose up -d");
+Console.WriteLine($"Grafana UI: http://localhost:3000 (Explore > Tempo per le trace)\n");
 
 var data = DataGenerator.Generate(FleetSize.Medium);
 Console.WriteLine($"Dati generati: {data.Vehicles.Count} veicoli, " +
@@ -67,5 +67,5 @@ while (true)
 
     // Forza il flush delle trace
     tracerProvider?.ForceFlush();
-    Console.WriteLine("[Trace inviate a Jaeger]");
+    Console.WriteLine("[Trace inviate a Grafana Tempo]");
 }

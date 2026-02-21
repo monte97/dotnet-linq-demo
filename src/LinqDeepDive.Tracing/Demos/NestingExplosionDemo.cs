@@ -7,7 +7,7 @@ namespace LinqDeepDive.Tracing.Demos;
 
 /// <summary>
 /// Visualizza l'esplosione combinatoria del triplo nesting.
-/// Su Jaeger: il trace "Before" avrà molti più span child del trace "After".
+/// Su Grafana Tempo: il trace "Before" avrà molti più span child del trace "After".
 /// </summary>
 public static class NestingExplosionDemo
 {
